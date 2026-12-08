@@ -1,64 +1,31 @@
-;(function(mod){
-function collectLinks() {
-  return Array.prototype.slice.apply(
-    document.head.querySelectorAll('link[rel*="icon"]')
-  )
-}
+(function () {
+  if (typeof window.matchMedia !== 'function') return;
 
-function applyLink(source, target) {
-  target.setAttribute('type', source.getAttribute('type'))
-  target.setAttribute('href', source.getAttribute('href'))
-}
+  var darkLink = document.head.querySelector('link[rel="icon"][media*="dark"]');
+  var lightLink = document.head.querySelector('link[rel="icon"][media*="light"]');
+  if (!darkLink || !lightLink) return;
 
-// eslint-disable-next-line no-unused-vars
-function initSwitcher(delay) {
-  // Exit if media queries aren't supported
-  if (typeof window.matchMedia !== 'function') {
-    return function noop() {}
+  var darkHref = darkLink.getAttribute('href');
+  var lightHref = lightLink.getAttribute('href');
+  var type = darkLink.getAttribute('type') || 'image/png';
+
+  darkLink.remove();
+  lightLink.remove();
+
+  var icon = document.createElement('link');
+  icon.rel = 'icon';
+  icon.type = type;
+  document.head.appendChild(icon);
+
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function apply(isDark) {
+    icon.href = isDark ? darkHref : lightHref;
   }
 
-  var links = collectLinks()
-  var current = document.createElement('link')
-  var prevMatch
-
-  current.setAttribute('rel', 'shortcut icon')
-  document.head.appendChild(current)
-
-  function faviconApplyLoop() {
-    var matched
-
-    links.forEach(function(link) {
-      if (window.matchMedia(link.media).matches) {
-        matched = link
-      }
-    })
-
-    if (! matched) {
-      return
-    }
-
-    if (matched.media !== prevMatch) {
-      prevMatch = matched.media
-      applyLink(matched, current)
-    }
+  apply(mq.matches);
+  if (typeof mq.addEventListener === 'function') {
+    mq.addEventListener('change', function (e) { apply(e.matches); });
+  } else if (typeof mq.addListener === 'function') {
+    mq.addListener(function (e) { apply(e.matches); });
   }
-
-  var intervalId = setInterval(faviconApplyLoop, delay || 300)
-
-  function unsubscribe() {
-    clearInterval(intervalId)
-    links.forEach(function(link) {
-      document.head.appendChild(link)
-    })
-  }
-
-  faviconApplyLoop()
-  links.forEach(function(link) {
-    document.head.removeChild(link)
-  })
-
-  return unsubscribe
-}
-
-initSwitcher()
-})()
+})();
