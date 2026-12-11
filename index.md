@@ -87,6 +87,32 @@ I am recruiting research assistants and PhD students; see [Prospective Students 
 </div>
 </div>
 
+{: #awards}
+## Awards
+
+<div class="tab-list">
+<div class="tab-row">
+  <div class="tab-key">2026</div>
+  <div><strong>Top Faculty Paper Award</strong>, ICA Communication Law &amp; Policy Division</div>
+</div>
+<div class="tab-row">
+  <div class="tab-key">2025</div>
+  <div><strong>Outstanding Dissertation Award</strong>, ICCA</div>
+</div>
+<div class="tab-row">
+  <div class="tab-key">2023</div>
+  <div><strong>Ellen A. Wartella Distinguished Research Award</strong>, UT Austin</div>
+</div>
+<div class="tab-row">
+  <div class="tab-key">2020</div>
+  <div><strong>Top Student Paper</strong>, ICA Gaming Studies Division</div>
+</div>
+<div class="tab-row">
+  <div class="tab-key">2019</div>
+  <div><strong>Top Student Paper</strong>, AEJMC Graduate Studies Division</div>
+</div>
+</div>
+
 {: #join}
 ## Prospective Students & RAs
 
